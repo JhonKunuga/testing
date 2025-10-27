@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookStore - Playwright Final Exam</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <style>
+        body { padding: 40px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-height: 100vh; }
+        .main-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 1200px; margin: 0 auto; }
+        .section { background: #f8f9fa; padding: 30px; margin-bottom: 30px; border-radius: 10px; border: 2px solid #dee2e6; }
+        .instructions { background: #d1ecf1; padding: 20px; border-left: 5px solid #0dcaf0; margin-bottom: 25px; border-radius: 5px; }
+        .points { float: right; background: #dc3545; color: white; padding: 8px 20px; border-radius: 25px; font-weight: bold; font-size: 16px; }
+        .color-box { width: 100px; height: 100px; margin: 10px; display: inline-block; cursor: grab; border-radius: 8px; text-align: center; line-height: 100px; font-weight: bold; color: white; border: 3px solid #333; }
+        .color-box:active { cursor: grabbing; }
+        .color-box.red { background: linear-gradient(135deg, #ff6b6b, #c92a2a); }
+        .color-box.blue { background: linear-gradient(135deg, #4dabf7, #1971c2); }
+        .color-box.green { background: linear-gradient(135deg, #51cf66, #2f9e44); }
+        .drop-zone { min-height: 150px; border: 3px dashed #6c757d; padding: 20px; border-radius: 10px; background: #e9ecef; text-align: center; margin: 10px 0; }
+        .drop-zone.drag-over { background: #fff3cd; border-color: #ffc107; }
+        .drop-zone.red-zone { border-color: #dc3545; }
+        .drop-zone.blue-zone { border-color: #0dcaf0; }
+        .drop-zone.green-zone { border-color: #28a745; }
+        .grid-container { display: grid; grid-template-columns: repeat(3, 100px); grid-gap: 10px; justify-content: center; margin: 20px auto; max-width: 340px; }
+        .grid-box { width: 100px; height: 100px; background: #e9ecef; border: 2px solid #adb5bd; border-radius: 8px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #495057; }
+        .grid-box:hover { transform: scale(1.05); }
+        .grid-box.clicked { background: linear-gradient(135deg, #ffd43b, #fab005); border-color: #fab005; }
+        .submit-btn { font-size: 20px; padding: 15px 40px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <h1 class="text-center mb-4" style="color: #f5576c;">📚 BookStore - Playwright Midterm Exam</h1>
+
+        <!-- SECTION 1: Registration Form (5 Points) -->
+        <div class="section">
+            <h2>Section 1: User Registration <span class="points">5 Points</span></h2>
+            <div class="instructions">
+                <strong>📋 Instructions:</strong>
+                <ul>
+                    <li><strong>Username:</strong> Use XPath with id attribute</li>
+                    <li><strong>Password:</strong> Use CSS selector with type attribute</li>
+                    <li><strong>Membership:</strong> Select the "Premium" radio button using XPath with value attribute</li>
+                    <li><strong>Interests:</strong> Select at least 2 checkboxes using CSS selectors with data-category attributes</li>
+                    <li><strong>Language:</strong> Use CSS selector for select element and choose "Spanish"</li>
+                    <li><strong>Experience:</strong> Use XPath to find select with name="experience" and choose "Intermediate"</li>
+                </ul>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Username: *</label>
+                    <input type="text" class="form-control" id="user-name" data-field="username" placeholder="Choose username">
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Password: *</label>
+                    <input type="password" class="form-control" data-field="password" placeholder="Enter password">
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Membership Type: *</label>
+                <div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="membership" id="basic" value="basic">
+                        <label class="form-check-label" for="basic">Basic</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="membership" id="premium" value="premium">
+                        <label class="form-check-label" for="premium">Premium</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="membership" id="vip" value="vip">
+                        <label class="form-check-label" for="vip">VIP</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Reading Interests: * (Select at least 2)</label>
+                <div>
+                    <div class="form-check">
+                        <input class="form-check-input interest-check" type="checkbox" id="fiction" data-category="fiction">
+                        <label class="form-check-label" for="fiction">Fiction</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input interest-check" type="checkbox" id="science" data-category="science">
+                        <label class="form-check-label" for="science">Science</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input interest-check" type="checkbox" id="history" data-category="history">
+                        <label class="form-check-label" for="history">History</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input interest-check" type="checkbox" id="technology" data-category="technology">
+                        <label class="form-check-label" for="technology">Technology</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Preferred Language: *</label>
+                    <select class="form-select" id="language-dropdown">
+                        <option value="">Select language</option>
+                        <option value="english">English</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="french">French</option>
+                        <option value="german">German</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Reading Experience: *</label>
+                    <select class="form-select" name="experience" data-test="experience-select">
+                        <option value="">Select level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Color Sorting (5 Points) -->
+        <div class="section">
+            <h2>Section 2: Color Box Sorting <span class="points">5 Points</span></h2>
+            <div class="instructions">
+                <strong>🎨 Instructions:</strong>
+                <ul>
+                    <li>Drag each colored box to its matching drop zone</li>
+                    <li>Use data-color attribute to identify boxes</li>
+                    <li>Red boxes go to RED ZONE, Blue boxes to BLUE ZONE, Green boxes to GREEN ZONE</li>
+                    <li>All 9 boxes must be correctly sorted</li>
+                </ul>
+            </div>
+
+            <div id="color-boxes" class="text-center mb-4">
+                <div class="color-box red" draggable="true" data-color="red">Red 1</div>
+                <div class="color-box blue" draggable="true" data-color="blue">Blue 1</div>
+                <div class="color-box green" draggable="true" data-color="green">Green 1</div>
+                <div class="color-box red" draggable="true" data-color="red">Red 2</div>
+                <div class="color-box blue" draggable="true" data-color="blue">Blue 2</div>
+                <div class="color-box green" draggable="true" data-color="green">Green 2</div>
+                <div class="color-box red" draggable="true" data-color="red">Red 3</div>
+                <div class="color-box blue" draggable="true" data-color="blue">Blue 3</div>
+                <div class="color-box green" draggable="true" data-color="green">Green 3</div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="text-center text-danger">RED ZONE</h5>
+                    <div class="drop-zone red-zone" data-zone="red">Drop red boxes here</div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-center text-info">BLUE ZONE</h5>
+                    <div class="drop-zone blue-zone" data-zone="blue">Drop blue boxes here</div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-center text-success">GREEN ZONE</h5>
+                    <div class="drop-zone green-zone" data-zone="green">Drop green boxes here</div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3 text-center" id="sorting-status">
+                Sorted: <span id="sorted-count">0</span> / 9 boxes
+            </div>
+        </div>
+
+        <!-- SECTION 3: Dynamic Table Challenge (5 Points) -->
+        <div class="section">
+            <h2>Section 3: Book Inventory Table <span class="points">5 Points</span></h2>
+            <div class="instructions">
+                <strong>📊 Instructions:</strong>
+                <ul>
+                    <li>Use the search box to filter books (CSS selector with id="table-search")</li>
+                    <li>Click "Sort by Price" button to sort the table</li>
+                    <li>Find the book with price greater than $40 using XPath: <code>//td[number(translate(text(), '$', '')) > 40]</code></li>
+                    <li>Click the "Add to Cart" button for the book titled "1984" using XPath with text()</li>
+                    <li>Click "View Details" for the book by author "Tolkien" using XPath with contains()</li>
+                    <li>Verify that 2 actions have been completed</li>
+                </ul>
+            </div>
+
+            <div class="mb-3">
+                <input type="text" class="form-control" id="table-search" placeholder="Search books by title or author...">
+            </div>
+
+            <div class="mb-3">
+                <button class="btn btn-info" id="sortByPrice">Sort by Price</button>
+                <button class="btn btn-secondary" id="resetTable">Reset Table</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered" id="books-table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr data-book-id="1">
+                            <td class="book-title">1984</td>
+                            <td class="book-author">George Orwell</td>
+                            <td class="book-price">$25.99</td>
+                            <td class="book-stock">15</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary add-cart-btn">Add to Cart</button>
+                                <button class="btn btn-sm btn-info view-details-btn">View Details</button>
+                            </td>
+                        </tr>
+                        <tr data-book-id="2">
+                            <td class="book-title">The Hobbit</td>
+                            <td class="book-author">J.R.R. Tolkien</td>
+                            <td class="book-price">$32.50</td>
+                            <td class="book-stock">8</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary add-cart-btn">Add to Cart</button>
+                                <button class="btn btn-sm btn-info view-details-btn">View Details</button>
+                            </td>
+                        </tr>
+                        <tr data-book-id="3">
+                            <td class="book-title">To Kill a Mockingbird</td>
+                            <td class="book-author">Harper Lee</td>
+                            <td class="book-price">$18.99</td>
+                            <td class="book-stock">22</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary add-cart-btn">Add to Cart</button>
+                                <button class="btn btn-sm btn-info view-details-btn">View Details</button>
+                            </td>
+                        </tr>
+                        <tr data-book-id="4">
+                            <td class="book-title">Dune</td>
+                            <td class="book-author">Frank Herbert</td>
+                            <td class="book-price">$45.00</td>
+                            <td class="book-stock">5</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary add-cart-btn">Add to Cart</button>
+                                <button class="btn btn-sm btn-info view-details-btn">View Details</button>
+                            </td>
+                        </tr>
+                        <tr data-book-id="5">
+                            <td class="book-title">Pride and Prejudice</td>
+                            <td class="book-author">Jane Austen</td>
+                            <td class="book-price">$22.75</td>
+                            <td class="book-stock">12</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary add-cart-btn">Add to Cart</button>
+                                <button class="btn btn-sm btn-info view-details-btn">View Details</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-warning text-center" id="table-status">
+                Actions completed: <span id="actions-count">0</span> / 2
+            </div>
+        </div>
+
+        <!-- SECTION 4: Grid Interaction (5 Points) -->
+        <div class="section">
+            <h2>Section 4: Grid Challenge <span class="points">5 Points</span></h2>
+            <div class="instructions">
+                <strong>🎯 Instructions:</strong>
+                <ul>
+                    <li>First, click "Verify Account" button and <strong>handle the prompt dialog</strong> by entering "CONFIRM"</li>
+                    <li>Then click on every box in the second position of each row (boxes 2, 5, 8) using CSS nth-child selector</li>
+                    <li>These boxes should turn yellow when clicked</li>
+                    <li>Verify all three middle boxes are clicked before submitting</li>
+                </ul>
+            </div>
+
+            <div class="text-center mb-4">
+                <button class="btn btn-warning btn-lg" id="verifyBtn">Verify Account</button>
+                <div class="alert alert-secondary mt-3" id="verify-status">Click "Verify Account" to continue</div>
+            </div>
+
+            <div class="grid-container" id="grid-container">
+                <div class="grid-box" data-position="1">1</div>
+                <div class="grid-box" data-position="2">2</div>
+                <div class="grid-box" data-position="3">3</div>
+                <div class="grid-box" data-position="4">4</div>
+                <div class="grid-box" data-position="5">5</div>
+                <div class="grid-box" data-position="6">6</div>
+                <div class="grid-box" data-position="7">7</div>
+                <div class="grid-box" data-position="8">8</div>
+                <div class="grid-box" data-position="9">9</div>
+            </div>
+
+            <div class="alert alert-warning text-center" id="grid-status">
+                Required boxes clicked: <span id="required-clicked">0</span> / 3
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-success submit-btn" id="submitBtn" disabled>Submit Final Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            let sortedBoxes = 0;
+            let requiredClicked = 0;
+            let isVerified = false;
+            let tableActionsCompleted = 0;
+            const requiredPositions = [2, 5, 8];
+            let draggedElement = null;
+            let booksData = [
+                { id: 1, title: "1984", author: "George Orwell", price: 25.99, stock: 15 },
+                { id: 2, title: "The Hobbit", author: "J.R.R. Tolkien", price: 32.50, stock: 8 },
+                { id: 3, title: "To Kill a Mockingbird", author: "Harper Lee", price: 18.99, stock: 22 },
+                { id: 4, title: "Dune", author: "Frank Herbert", price: 45.00, stock: 5 },
+                { id: 5, title: "Pride and Prejudice", author: "Jane Austen", price: 22.75, stock: 12 }
+            ];
+
+            // Drag and Drop functionality
+            $('.color-box').on('dragstart', function(e) {
+                draggedElement = this;
+                $(this).css('opacity', '0.5');
+            });
+
+            $('.color-box').on('dragend', function(e) {
+                $(this).css('opacity', '1');
+            });
+
+            $('.drop-zone').on('dragover', function(e) {
+                e.preventDefault();
+                $(this).addClass('drag-over');
+            });
+
+            $('.drop-zone').on('dragleave', function(e) {
+                $(this).removeClass('drag-over');
+            });
+
+            $('.drop-zone').on('drop', function(e) {
+                e.preventDefault();
+                $(this).removeClass('drag-over');
+                
+                if (draggedElement) {
+                    const boxColor = $(draggedElement).data('color');
+                    const zoneColor = $(this).data('zone');
+                    
+                    if (boxColor === zoneColor) {
+                        $(this).append(draggedElement);
+                        sortedBoxes++;
+                        $('#sorted-count').text(sortedBoxes);
+                        
+                        if (sortedBoxes === 9) {
+                            $('#sorting-status').removeClass('alert-info').addClass('alert-success');
+                            $('#sorting-status').html('<strong>✓ All boxes sorted correctly!</strong>');
+                        }
+                        
+                        checkSubmitButton();
+                    }
+                }
+            });
+
+            // Grid click functionality
+            $('.grid-box').click(function() {
+                if (!isVerified) {
+                    alert('Please verify your account first!');
+                    return;
+                }
+                
+                const position = parseInt($(this).data('position'));
+                
+                if (requiredPositions.includes(position) && !$(this).hasClass('clicked')) {
+                    $(this).addClass('clicked');
+                    requiredClicked++;
+                    $('#required-clicked').text(requiredClicked);
+                    
+                    if (requiredClicked === 3) {
+                        $('#grid-status').removeClass('alert-warning').addClass('alert-success');
+                        $('#grid-status').html('<strong>✓ All required boxes clicked!</strong>');
+                    }
+                    
+                    checkSubmitButton();
+                }
+            });
+
+            // Verify account with prompt
+            $('#verifyBtn').click(function() {
+                const userInput = prompt('Please enter "CONFIRM" to verify your account:');
+                
+                if (userInput === 'CONFIRM') {
+                    isVerified = true;
+                    $('#verify-status').removeClass('alert-secondary').addClass('alert-success');
+                    $('#verify-status').html('<strong>✓ Account verified! You can now click the grid boxes.</strong>');
+                    $(this).prop('disabled', true);
+                    $(this).text('✓ Verified');
+                    $(this).removeClass('btn-warning').addClass('btn-success');
+                } else if (userInput !== null) {
+                    alert('Verification failed. Please enter exactly "CONFIRM"');
+                }
+            });
+
+            // Table functionality
+            function renderTable(data) {
+                $('#table-body').empty();
+                data.forEach(book => {
+                    const row = `
+                        <tr data-book-id="${book.id}">
+                            <td class="book-title">${book.title}</td>
+                            <td class="book-author">${book.author}</td>
+                            <td class="book-price">$${book.price.toFixed(2)}</td>
+                            <td class="book-stock">${book.stock}</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary add-cart-btn">Add to Cart</button>
+                                <button class="btn btn-sm btn-info view-details-btn">View Details</button>
+                            </td>
+                        </tr>
+                    `;
+                    $('#table-body').append(row);
+                });
+            }
+
+            // Search functionality
+            $('#table-search').on('keyup', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                const filtered = booksData.filter(book => 
+                    book.title.toLowerCase().includes(searchTerm) || 
+                    book.author.toLowerCase().includes(searchTerm)
+                );
+                renderTable(filtered);
+            });
+
+            // Sort by price
+            $('#sortByPrice').click(function() {
+                booksData.sort((a, b) => a.price - b.price);
+                renderTable(booksData);
+                $(this).text('✓ Sorted by Price');
+                $(this).prop('disabled', true);
+            });
+
+            // Reset table
+            $('#resetTable').click(function() {
+                booksData = [
+                    { id: 1, title: "1984", author: "George Orwell", price: 25.99, stock: 15 },
+                    { id: 2, title: "The Hobbit", author: "J.R.R. Tolkien", price: 32.50, stock: 8 },
+                    { id: 3, title: "To Kill a Mockingbird", author: "Harper Lee", price: 18.99, stock: 22 },
+                    { id: 4, title: "Dune", author: "Frank Herbert", price: 45.00, stock: 5 },
+                    { id: 5, title: "Pride and Prejudice", author: "Jane Austen", price: 22.75, stock: 12 }
+                ];
+                renderTable(booksData);
+                $('#sortByPrice').text('Sort by Price').prop('disabled', false);
+                $('#table-search').val('');
+            });
+
+            // Add to cart button
+            $(document).on('click', '.add-cart-btn', function() {
+                const row = $(this).closest('tr');
+                const title = row.find('.book-title').text();
+                
+                if (title === '1984' && !$(this).hasClass('added')) {
+                    $(this).text('✓ Added');
+                    $(this).removeClass('btn-primary').addClass('btn-success');
+                    $(this).addClass('added');
+                    tableActionsCompleted++;
+                    updateTableStatus();
+                } else if (!$(this).hasClass('added')) {
+                    $(this).text('✓ Added');
+                    $(this).removeClass('btn-primary').addClass('btn-success');
+                    $(this).addClass('added');
+                }
+            });
+
+            // View details button
+            $(document).on('click', '.view-details-btn', function() {
+                const row = $(this).closest('tr');
+                const author = row.find('.book-author').text();
+                
+                if (author.includes('Tolkien') && !$(this).hasClass('viewed')) {
+                    $(this).text('✓ Viewed');
+                    $(this).removeClass('btn-info').addClass('btn-success');
+                    $(this).addClass('viewed');
+                    tableActionsCompleted++;
+                    updateTableStatus();
+                } else if (!$(this).hasClass('viewed')) {
+                    $(this).text('✓ Viewed');
+                    $(this).removeClass('btn-info').addClass('btn-success');
+                    $(this).addClass('viewed');
+                }
+            });
+
+            function updateTableStatus() {
+                $('#actions-count').text(tableActionsCompleted);
+                
+                if (tableActionsCompleted === 2) {
+                    $('#table-status').removeClass('alert-warning').addClass('alert-success');
+                    $('#table-status').html('<strong>✓ All required actions completed!</strong>');
+                }
+                
+                checkSubmitButton();
+            }
+
+            function checkSubmitButton() {
+                if (sortedBoxes === 9 && requiredClicked === 3 && isVerified && tableActionsCompleted === 2) {
+                    $('#submitBtn').prop('disabled', false);
+                }
+            }
+
+            // Submit button
+            $('#submitBtn').click(function() {
+                alert('Congratulations! Exam completed successfully!');
+                window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+            });
+        });
+    </script>
+</body>
+</html>
